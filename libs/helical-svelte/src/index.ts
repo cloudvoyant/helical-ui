@@ -74,3 +74,4 @@ export * from './which-key';
 export { default as LightSwitch } from './LightSwitch.svelte';
 export type { LightSwitchProps } from './LightSwitch.svelte';
 export * from './theme';
+export * from './toc';
