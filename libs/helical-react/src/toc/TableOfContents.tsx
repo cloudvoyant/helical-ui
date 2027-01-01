@@ -17,6 +17,7 @@ import {
   cn,
   collectTocItems,
   getTocCurrentValue,
+  measureTocIndicatorTop,
   pruneTocLeaves,
   tocIndicatorBase,
   tocItemBase,
@@ -32,7 +33,7 @@ import {
   type TocNode,
 } from '@cloudvoyant/helical-ui';
 import { ChevronRight } from 'lucide-react';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Toc as TocPrimitive, useToc, useTocContext, type TocActiveChangeDetails, type UseTocReturn } from './internal';
 
 export type TocVariant = 'default' | 'indicator' | 'hover' | 'rail' | 'tree' | 'collapsible';
@@ -166,16 +167,34 @@ function TocBody({ items, variant }: { items: TocItem[]; variant: Exclude<TocVar
 function ItemList({ items, variant }: { items: TocItem[]; variant: 'default' | 'indicator' }) {
   const toc = useTocContext();
   const currentValue = getCurrentValue(toc);
-  const itemIndicator = variant === 'indicator' && currentValue !== toc.activeItems[0]?.value;
+  const listRef = useRef<HTMLUListElement>(null);
+  const [indicatorTop, setIndicatorTop] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    if (variant !== 'indicator') {
+      setIndicatorTop(null);
+      return;
+    }
+    const listEl = listRef.current;
+    const update = () => setIndicatorTop(measureTocIndicatorTop(listEl, currentValue));
+    update();
+    if (!listEl || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(update);
+    observer.observe(listEl);
+    return () => observer.disconnect();
+  }, [variant, currentValue, items]);
 
   return (
-    <TocPrimitive.List className={tocListVariants({ variant })}>
-      {variant === 'indicator' && !itemIndicator && <TocPrimitive.Indicator className={tocIndicatorBase} />}
+    <TocPrimitive.List ref={listRef} className={tocListVariants({ variant })}>
+      {variant === 'indicator' && (
+        <TocPrimitive.Indicator
+          className={tocIndicatorBase}
+          hidden={indicatorTop === null}
+          style={indicatorTop !== null ? { top: `${indicatorTop}px` } : undefined}
+        />
+      )}
       {items.map((item) => (
-        <TocPrimitive.Item key={item.value} item={item} className={cn(tocItemBase, 'relative')}>
-          {itemIndicator && currentValue === item.value && (
-            <span data-scope="toc" data-part="indicator" className={cn(tocIndicatorBase, '!top-0')} />
-          )}
+        <TocPrimitive.Item key={item.value} item={item} className={tocItemBase}>
           <TocPrimitive.Link
             href={`#${item.value}`}
             {...currentLinkProps(toc, item.value)}

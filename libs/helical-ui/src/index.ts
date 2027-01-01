@@ -142,6 +142,7 @@ export {
   tocRailLineOffset,
   tocRailTextOffset,
   tocRailBridge,
+  measureTocIndicatorTop,
   type TocItem,
   type TocNode,
 } from './toc';

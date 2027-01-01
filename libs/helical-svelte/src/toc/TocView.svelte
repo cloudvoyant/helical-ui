@@ -41,7 +41,7 @@
   import type { TocItem, TocNode } from '@cloudvoyant/helical-ui';
   import TocTreeNode from './TocTreeNode.svelte';
   import type { TocProps } from './types';
-  import { getTocCurrentValue } from '@cloudvoyant/helical-ui';
+  import { getTocCurrentValue, measureTocIndicatorTop } from '@cloudvoyant/helical-ui';
 
   type Props = Omit<Pick<TocProps, 'items' | 'variant' | 'title' | 'class'>, 'items'> & {
     items: TocItem[];
@@ -59,7 +59,27 @@
 
   const activeItems = $derived(value().activeItems);
   const currentValue = $derived(getTocCurrentValue(value().items, activeItems));
-  const itemIndicator = $derived(variant === 'indicator' && currentValue !== activeItems[0]?.value);
+
+  let listEl = $state<HTMLUListElement | null>(null);
+  let indicatorTop = $state<number | null>(null);
+
+  $effect(() => {
+    const _items = items;
+    void _items;
+    if (variant !== 'indicator' || !listEl) {
+      indicatorTop = null;
+      return;
+    }
+    const el = listEl;
+    const update = () => {
+      indicatorTop = measureTocIndicatorTop(el, currentValue);
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  });
 
   const activeIndex = () => items.findIndex((item) => item.value === currentValue);
   const activeLabel = () => items[activeIndex()]?.label ?? 'On this page';
@@ -145,15 +165,16 @@
       </TocTitle>
 
       {#if variant === 'default' || variant === 'indicator'}
-        <TocList class={tocListVariants({ variant })}>
-          {#if variant === 'indicator' && !itemIndicator}
-            <TocIndicator class={tocIndicatorBase} />
+        <TocList bind:ref={listEl} class={tocListVariants({ variant })}>
+          {#if variant === 'indicator'}
+            <TocIndicator
+              class={tocIndicatorBase}
+              hidden={indicatorTop === null}
+              style={indicatorTop !== null ? `top: ${indicatorTop}px;` : undefined}
+            />
           {/if}
           {#each items as item (item.value)}
-            <TocItemPart {item} class={cn(tocItemBase, 'relative')}>
-              {#if itemIndicator && currentValue === item.value}
-                <span data-scope="toc" data-part="indicator" class={cn(tocIndicatorBase, '!top-0')}></span>
-              {/if}
+            <TocItemPart {item} class={tocItemBase}>
               <TocLink
                 href={`#${item.value}`}
                 aria-current={currentValue === item.value ? 'location' : 'false'}

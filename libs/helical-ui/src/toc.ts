@@ -121,6 +121,18 @@ export function getTocCurrentValue(
   ).value;
 }
 
+/** Measures the current TOC item's vertical offset relative to the list element. */
+export function measureTocIndicatorTop(listEl: HTMLElement | null, value: string | undefined): number | null {
+  if (!listEl || !value) return null;
+  const items = Array.from(listEl.querySelectorAll<HTMLElement>('[data-part="item"]'));
+  for (const item of items) {
+    if (item.getAttribute('data-value') === value) {
+      return item.offsetTop;
+    }
+  }
+  return null;
+}
+
 export interface TocNode extends TocItem {
   children?: TocNode[];
 }

@@ -196,17 +196,26 @@ for (const framework of FRAMEWORKS) {
 
       await scrollHeadingIntoBand(frame, framework, '06-upload-progress');
       await expectActive(frame, framework, '06-upload-progress');
+      // Tag the single persistent indicator node so we can verify it slides
+      // without unmounting/remounting across multi-active heading transitions.
+      const indicator = frame.locator(`${scope(framework)} [data-scope="toc"][data-part="indicator"]`);
+      await expect(indicator).toHaveCount(1);
+      await indicator.evaluate((el) => {
+        el.setAttribute('data-indicator-instance', 'persistent');
+      });
       // Scroll a band with trailing content after it: the machine can only mark a
       // heading active once it reaches the top band of the scroll root. Ark's
       // last section is deliberately short and never reaches it at the bottom.
       await scrollHeadingIntoBand(frame, framework, '06-build-pipeline');
       await expectActive(frame, framework, '06-build-pipeline');
+      await expect(indicator).toHaveAttribute('data-indicator-instance', 'persistent');
       // At the scroll boundary several headings are active. The current link
       // remains the single current row, including the last short section.
       await frame
         .locator('html')
         .evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
       await expectActive(frame, framework, '06-publish');
+      await expect(indicator).toHaveAttribute('data-indicator-instance', 'persistent');
     });
 
     test('tree view: auto-expands the branch around the active section', async ({ page }) => {

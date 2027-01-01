@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collectTocItems, tocHeadingSelector } from '../src/toc';
+import { collectTocItems, measureTocIndicatorTop, tocHeadingSelector } from '../src/toc';
 
 function heading(tagName: string, id: string, textContent: string, insideToc = false) {
   return {
@@ -55,5 +55,21 @@ describe('collectTocItems', () => {
       { value: 'overview-2', depth: 3, label: 'Overview' },
     ]);
     expect(generated.id).toBe('overview-2');
+  });
+});
+
+describe('measureTocIndicatorTop', () => {
+  it('returns the matching item offsetTop and null when absent', () => {
+    const items = [
+      { getAttribute: () => 'intro', offsetTop: 0 },
+      { getAttribute: () => 'usage', offsetTop: 34 },
+    ];
+    const list = {
+      querySelectorAll: () => items,
+    } as unknown as HTMLElement;
+
+    expect(measureTocIndicatorTop(list, 'usage')).toBe(34);
+    expect(measureTocIndicatorTop(list, 'missing')).toBeNull();
+    expect(measureTocIndicatorTop(null, 'usage')).toBeNull();
   });
 });
