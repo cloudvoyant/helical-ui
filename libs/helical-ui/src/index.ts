@@ -123,6 +123,21 @@ export {
   type TabsListVariants,
   type TabsIndicatorVariants,
 } from './tabs';
+export {
+  collectTocItems,
+  tocHeadingSelector,
+  tocStyles,
+  getTocCurrentValue,
+  buildTocTree,
+  pruneTocLeaves,
+  tocRailLevel,
+  tocRailLineOffset,
+  tocRailTextOffset,
+  tocRailBridge,
+  measureTocIndicatorTop,
+  type TocItem,
+  type TocNode,
+} from './toc';
 export { paginationRootBase, paginationTriggerBase, paginationItemBase, paginationEllipsisBase } from './pagination';
 export {
   navbarVariants,

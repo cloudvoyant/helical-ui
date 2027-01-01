@@ -16,6 +16,12 @@
       "svelte": "./dist/index.js",
       "default": "./dist/index.js"
     },
+    "./table-of-contents": {
+      "@cloudvoyant/source": "./src/toc/TableOfContents.svelte",
+      "types": "./dist/toc/TableOfContents.svelte.d.ts",
+      "svelte": "./dist/toc/TableOfContents.svelte",
+      "default": "./dist/toc/TableOfContents.svelte"
+    },
     "./*": {
       "@cloudvoyant/source": "./src/*/index.ts",
       "types": "./dist/*/index.d.ts",

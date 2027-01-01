@@ -6,7 +6,7 @@
     "baseUrl": ".",
     "paths": {
       "@cloudvoyant/helical-ui": ["src/index.ts"],
-      "@cloudvoyant/utils": ["../utils/src/index.ts"]
+      "@cloudvoyant/tsutils": ["../tsutils/src/index.ts"]
     }
   },
   "include": ["src", "tests"]

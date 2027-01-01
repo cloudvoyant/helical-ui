@@ -15,5 +15,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   external: [/^@tanstack\/charts(?:\/.*)?$/, /^shiki(?:\/.*)?$/, 'mermaid', 'katex', 'lowlight', 'manim-web'],
-  noExternal: ['@cloudvoyant/utils'],
+  noExternal: ['@cloudvoyant/tsutils'],
 });

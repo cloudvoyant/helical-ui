@@ -74,3 +74,6 @@ export * from './which-key';
 export { default as LightSwitch } from './LightSwitch.svelte';
 export type { LightSwitchProps } from './LightSwitch.svelte';
 export * from './theme';
+export { default as TableOfContents } from './toc/TableOfContents.svelte';
+export type { TableOfContentsProps, TocVariant } from './toc/types';
+export { useToc, type TocActiveChangeDetails, type UseTocProps, type UseTocReturn } from '@ark-ui/svelte/toc';
