@@ -1,6 +1,6 @@
 import type { TocItem } from '@cloudvoyant/helical-ui';
 import type { Snippet } from 'svelte';
-import type { TocActiveChangeDetails, UseTocReturn } from './internal';
+import type { TocActiveChangeDetails, UseTocReturn } from '@ark-ui/svelte/toc';
 
 export type TocVariant = 'default' | 'indicator' | 'hover' | 'rail' | 'tree' | 'collapsible';
 

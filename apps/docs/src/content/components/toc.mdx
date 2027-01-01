@@ -146,7 +146,3 @@ Returns the Ark-compatible machine — `activeIds`, `activeItems`, `setActiveIds
 ## Theming
 
 Every class comes from the shared cva layer in `@cloudvoyant/helical-ui`, so `TableOfContents` follows the same theme tokens as the rest of the library — `text-muted-foreground` for links, `text-primary` for the current one and the collapsed hover bar, `bg-primary` for the indicator, and `border-border` for the default list rail. Depth indentation uses the `--depth` custom property the machine sets on each item.
-
-## Implementation note
-
-The versions used by this repository do not publish a TOC export: `@ark-ui/react` 5.38.2 and `@ark-ui/svelte` 5.23.1 have no `./toc` package export, while the TOC machine is supplied separately by `@zag-js/toc` 1.43.1. The framework packages therefore keep Ark's TOC parts behind private compatibility barrels in `src/toc/internal/`; those parts are not part of the public package API. The examples use only `TableOfContents` and `useToc`. When a supported Ark release publishes `./toc`, the private barrel can be replaced without changing this public API.

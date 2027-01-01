@@ -27,7 +27,7 @@ export default function ReactTocProse() {
             <h2 id="react-prose-installation">Installation</h2>
             <p>
               Install the package for your framework and import <code>TableOfContents</code> from the package root. The
-              vendored Ark-compatible primitives stay private, so only the high-level API appears here.
+              underlying Ark UI TOC primitives stay encapsulated behind the high-level API.
             </p>
             <h2 id="react-prose-authoring">Authoring</h2>
             <p>

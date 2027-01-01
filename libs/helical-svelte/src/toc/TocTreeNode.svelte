@@ -4,8 +4,8 @@
 <script lang="ts">
   import { TreeView } from '@ark-ui/svelte/tree-view';
   import { cn, getTocCurrentValue, tocLinkVariants, type TocNode } from '@cloudvoyant/helical-ui';
-  import { ChevronRight } from 'lucide-svelte';
-  import { useTocContext } from './internal';
+  import ChevronRight from 'lucide-svelte/icons/chevron-right';
+  import { useTocContext } from '@ark-ui/svelte/toc';
   import TocTreeNode from './TocTreeNode.svelte';
 
   type Props = {

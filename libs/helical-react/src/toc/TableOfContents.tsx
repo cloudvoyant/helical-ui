@@ -1,9 +1,4 @@
 // libs/helical-react/src/toc/TableOfContents.tsx
-// High-level TableOfContents. Composed only from the private Ark-compatible barrel in
-// `./internal` plus stable Ark subcomponents used by the upstream TOC examples
-// (@ark-ui/react/collapsible, /swap, /tree-view). The vendored primitives stay
-// private so replacing them with stable `@ark-ui/react/toc` exports is a barrel
-// replacement. See ./internal/README.md.
 import {
   CollapsibleContent,
   CollapsibleIndicator,
@@ -34,7 +29,7 @@ import {
 } from '@cloudvoyant/helical-ui';
 import { ChevronRight } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Toc as TocPrimitive, useToc, useTocContext, type TocActiveChangeDetails, type UseTocReturn } from './internal';
+import { Toc as TocPrimitive, useToc, useTocContext, type TocActiveChangeDetails, type UseTocReturn } from '@ark-ui/react/toc';
 
 export type TocVariant = 'default' | 'indicator' | 'hover' | 'rail' | 'tree' | 'collapsible';
 

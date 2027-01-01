@@ -26,7 +26,7 @@
     tocSkeletonBase,
     tocTitleBase,
   } from '@cloudvoyant/helical-ui';
-  import { ChevronRight } from 'lucide-svelte';
+  import ChevronRight from 'lucide-svelte/icons/chevron-right';
   import {
     TocContext,
     TocIndicator,
@@ -37,7 +37,7 @@
     TocRootProvider,
     TocTitle,
     type UseTocReturn,
-  } from './internal';
+  } from '@ark-ui/svelte/toc';
   import type { TocItem, TocNode } from '@cloudvoyant/helical-ui';
   import TocTreeNode from './TocTreeNode.svelte';
   import type { TocProps } from './types';

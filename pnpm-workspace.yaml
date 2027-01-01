@@ -6,8 +6,8 @@ packages:
 catalogMode: manual
 
 catalog:
-  '@ark-ui/react': ^5.38.2
-  '@ark-ui/svelte': ^5.23.1
+  '@ark-ui/react': ^5.40.3
+  '@ark-ui/svelte': ^5.25.4
   '@tiptap/core': ^3.31.3
   '@tiptap/pm': ^3.31.3
   '@tiptap/react': ^3.31.3
@@ -53,9 +53,6 @@ catalog:
   '@zag-js/focus-visible': 1.43.1
   '@zag-js/i18n-utils': 1.43.1
   '@zag-js/live-region': 1.43.1
-  '@zag-js/react': 1.43.1
-  '@zag-js/svelte': 1.43.1
-  '@zag-js/toc': 1.43.1
   astro: ^7.2.3
   '@playwright/test': ^1.62.1
   'class-variance-authority': ^0.7.1

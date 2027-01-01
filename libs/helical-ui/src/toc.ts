@@ -1,8 +1,5 @@
-// No direct upstream npm source: Ark has not shipped @ark-ui/*/toc to the
-// registry, so each framework package vendors Ark's unpublished Toc primitives
-// behind a private compatibility barrel. See the .codevoyant/spec/toc research.
-// This file holds only shared class strings / cva / types; no
-// framework or @zag-js imports.
+// Shared class strings, cva variants, heading collection, and layout helpers for
+// TableOfContents; no framework or @zag-js imports.
 import { cva } from 'class-variance-authority';
 
 export interface TocItem {

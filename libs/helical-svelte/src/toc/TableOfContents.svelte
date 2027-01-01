@@ -2,7 +2,7 @@
 <!-- High-level TableOfContents dispatcher. Mirrors @cloudvoyant/helical-react TableOfContents. -->
 <script lang="ts">
   import type { TocItem } from '@cloudvoyant/helical-ui';
-  import type { UseTocReturn } from './internal';
+  import type { UseTocReturn } from '@ark-ui/svelte/toc';
   import type { TableOfContentsProps } from './types';
   import TocAutoOwned from './TocAutoOwned.svelte';
   import OwnedTableOfContents from './OwnedTableOfContents.svelte';

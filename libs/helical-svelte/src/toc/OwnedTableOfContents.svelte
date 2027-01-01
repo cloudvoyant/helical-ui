@@ -1,7 +1,7 @@
 <!-- Owns exactly one TOC machine, then delegates DOM rendering to TocView. -->
 <script lang="ts">
   import type { TocItem } from '@cloudvoyant/helical-ui';
-  import { useToc } from './internal';
+  import { useToc } from '@ark-ui/svelte/toc';
   import TocView from './TocView.svelte';
   import type { TocProps } from './types';
 
