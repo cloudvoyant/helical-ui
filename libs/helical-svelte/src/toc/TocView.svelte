@@ -14,17 +14,15 @@
   import {
     buildTocTree,
     cn,
-    tocIndicatorBase,
-    tocItemBase,
-    tocLinkVariants,
-    tocListVariants,
+    getTocCurrentValue,
+    measureTocIndicatorTop,
     pruneTocLeaves,
-    tocNavBase,
     tocRailBridge,
     tocRailLineOffset,
     tocRailTextOffset,
-    tocSkeletonBase,
-    tocTitleBase,
+    tocStyles,
+    type TocItem,
+    type TocNode,
   } from '@cloudvoyant/helical-ui';
   import ChevronRight from 'lucide-svelte/icons/chevron-right';
   import {
@@ -38,10 +36,8 @@
     TocTitle,
     type UseTocReturn,
   } from '@ark-ui/svelte/toc';
-  import type { TocItem, TocNode } from '@cloudvoyant/helical-ui';
   import TocTreeNode from './TocTreeNode.svelte';
   import type { TocProps } from './types';
-  import { getTocCurrentValue, measureTocIndicatorTop } from '@cloudvoyant/helical-ui';
 
   type Props = Omit<Pick<TocProps, 'items' | 'variant' | 'title' | 'class'>, 'items'> & {
     items: TocItem[];
@@ -115,7 +111,7 @@
 
 </script>
 
-<TocRootProvider {value} class={cn(tocNavBase, className)}>
+<TocRootProvider {value} class={cn(tocStyles.nav, className)}>
   {#if variant === 'hover'}
     <!-- Ark's hover nav *is* the root nav (pointer handlers + Swap), so it is the only <nav>;
          nesting a second one would add a duplicate landmark. -->
@@ -131,20 +127,20 @@
       <SwapRoot swap={hovered} class="grid w-full [&>*]:[grid-area:1/1]">
         <SwapIndicator
           type="off"
-          class={cn(tocListVariants({ variant: 'hover' }), 'w-full items-end gap-2 px-1 py-0.5')}
+          class={cn(tocStyles.list({ variant: 'hover' }), 'w-full items-end gap-2 px-1 py-0.5')}
         >
           {#each items as item (item.value)}
-            <TocItemPart {item} data-current={currentValue === item.value || undefined} class={tocSkeletonBase} />
+            <TocItemPart {item} data-current={currentValue === item.value || undefined} class={tocStyles.skeleton} />
           {/each}
         </SwapIndicator>
-        <SwapIndicator type="on" class={cn(tocListVariants({ variant: 'hover' }), 'w-full')}>
+        <SwapIndicator type="on" class={cn(tocStyles.list({ variant: 'hover' }), 'w-full')}>
           {#each items as item (item.value)}
-            <TocItemPart {item} class={tocItemBase}>
+            <TocItemPart {item} class={tocStyles.item}>
               <TocLink
                 href={`#${item.value}`}
                 aria-current={currentValue === item.value ? 'location' : 'false'}
                 data-current={currentValue === item.value || undefined}
-                class={tocLinkVariants({ variant: 'hover' })}>{item.label}</TocLink
+                class={tocStyles.link({ variant: 'hover' })}>{item.label}</TocLink
               >
             </TocItemPart>
           {/each}
@@ -156,7 +152,7 @@
       <!-- The machine labels the nav with `aria-labelledby` → the Title id, so a Title
            always renders; the collapsible variant shows its own label, so its Title is
            screen-reader only. -->
-      <TocTitle class={showTitle ? tocTitleBase : 'sr-only'}>
+      <TocTitle class={showTitle ? tocStyles.title : 'sr-only'}>
         {#if titleSnippet}
           {@render titleSnippet()}
         {:else}
@@ -165,38 +161,38 @@
       </TocTitle>
 
       {#if variant === 'default' || variant === 'indicator'}
-        <TocList bind:ref={listEl} class={tocListVariants({ variant })}>
+        <TocList bind:ref={listEl} class={tocStyles.list({ variant })}>
           {#if variant === 'indicator'}
             <TocIndicator
-              class={tocIndicatorBase}
+              class={tocStyles.indicator}
               hidden={indicatorTop === null}
               style={indicatorTop !== null ? `top: ${indicatorTop}px;` : undefined}
             />
           {/if}
           {#each items as item (item.value)}
-            <TocItemPart {item} class={tocItemBase}>
+            <TocItemPart {item} class={tocStyles.item}>
               <TocLink
                 href={`#${item.value}`}
                 aria-current={currentValue === item.value ? 'location' : 'false'}
                 data-current={currentValue === item.value || undefined}
-                class={tocLinkVariants({ variant })}>{item.label}</TocLink
+                class={tocStyles.link({ variant })}>{item.label}</TocLink
               >
             </TocItemPart>
           {/each}
         </TocList>
       {:else if variant === 'rail'}
-        <TocList class={tocListVariants({ variant: 'rail' })}>
+        <TocList class={tocStyles.list({ variant: 'rail' })}>
           {#each items as item, index (item.value)}
             {@const line = tocRailLineOffset(item.depth)}
             {@const prevLine = tocRailLineOffset(items[index - 1]?.depth ?? item.depth)}
             {@const nextLine = tocRailLineOffset(items[index + 1]?.depth ?? item.depth)}
             {@const turns = prevLine !== line}
-            <TocItemPart {item} class={tocItemBase}>
+            <TocItemPart {item} class={tocStyles.item}>
               <TocLink
                 href={`#${item.value}`}
                 aria-current={currentValue === item.value ? 'location' : 'false'}
                 data-current={currentValue === item.value || undefined}
-                class={tocLinkVariants({ variant: 'rail' })}
+                class={tocStyles.link({ variant: 'rail' })}
                 style="padding-inline-start: {tocRailTextOffset(item.depth)}px"
               >
                 <svg
@@ -292,14 +288,14 @@
             </CollapsibleIndicator>
           </CollapsibleTrigger>
           <CollapsibleContent class="overflow-hidden pt-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0">
-            <TocList class={tocListVariants({ variant: 'collapsible' })}>
+            <TocList class={tocStyles.list({ variant: 'collapsible' })}>
               {#each items as item, index (item.value)}
-                <TocItemPart {item} class={tocItemBase}>
+                <TocItemPart {item} class={tocStyles.item}>
                   <TocLink
                     href={`#${item.value}`}
                     aria-current={currentValue === item.value ? 'location' : 'false'}
                     data-current={currentValue === item.value || undefined}
-                    class={cn(tocLinkVariants({ variant: 'collapsible' }), 'gap-2')}
+                    class={cn(tocStyles.link({ variant: 'collapsible' }), 'gap-2')}
                   >
                     <span class="text-xs tabular-nums opacity-60">{String(index + 1).padStart(2, '0')}</span>
                     {item.label}

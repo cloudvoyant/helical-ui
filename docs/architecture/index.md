@@ -34,18 +34,18 @@ flowchart TD
     end
 
     subgraph Internal["Private Workspace Verification & Docs"]
-        Testing["@cloudvoyant/testing\n(Shared Playwright helpers)"]
+        TsUtils["@cloudvoyant/tsutils\n(Shared utilities & Playwright helpers)"]
         Docs["apps/docs\n(Astro 7 + MDX live demos + Playwright E2E)"]
         React --> Docs
         Svelte --> Docs
-        Testing --> Docs
+        TsUtils --> Docs
     end
 ```
 
 - **`libs/helical-ui` (`@cloudvoyant/helical-ui`):** Owns CSS design tokens (`src/theme.css`, `src/themes/*.css`), keyframe/third-party rules (`src/components.css`), `cn`, `cva` variant definitions, and framework-neutral rich-text/math/diagram logic.
 - **`libs/helical-react` (`@cloudvoyant/helical-react`):** Thin `forwardRef` wrappers over `@ark-ui/react` primitives applying `cn(variants(...), className)`.
 - **`libs/helical-svelte` (`@cloudvoyant/helical-svelte`):** Thin Svelte 5 runes (`$props`, `$derived`, `$state`) wrappers over `@ark-ui/svelte` primitives matching React props 1:1.
-- **`libs/testing` (`@cloudvoyant/testing`):** Shared Playwright test utilities.
+- **`libs/tsutils` (`@cloudvoyant/tsutils`):** Generic TypeScript utilities (`./regexpx`) and shared Playwright helpers (`./testing`).
 - **`apps/docs` (`docs`):** Private Astro documentation and side-by-side React/Svelte demo site. See [docs-site.md](docs-site.md).
 
 ### Data and Control Flow

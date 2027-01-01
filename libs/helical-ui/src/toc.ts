@@ -53,14 +53,13 @@ export function collectTocItems(root: ParentNode, selector = tocHeadingSelector)
   });
 }
 
-export const tocNavBase = 'relative w-full min-w-0 text-sm';
+const tocNavBase = 'relative w-full min-w-0 text-sm';
 
-export const tocTitleBase =
-  'mb-2 px-2 text-[0.6875rem] font-semibold tracking-[0.06em] text-muted-foreground uppercase';
+const tocTitleBase = 'mb-2 px-2 text-[0.6875rem] font-semibold tracking-[0.06em] text-muted-foreground uppercase';
 
-export const tocListBase = 'relative m-0 flex min-w-0 list-none flex-col p-0';
+const tocListBase = 'relative m-0 flex min-w-0 list-none flex-col p-0';
 
-export const tocListVariants = cva(tocListBase, {
+const tocListVariants = cva(tocListBase, {
   variants: {
     variant: {
       default: 'gap-0.5',
@@ -74,15 +73,15 @@ export const tocListVariants = cva(tocListBase, {
   defaultVariants: { variant: 'default' },
 });
 
-export const tocItemBase = 'min-w-0';
+const tocItemBase = 'min-w-0';
 
 // Depth indent uses the machine's `--depth` CSS var (set on each item by
 // getItemProps; a unitless heading level, e.g. 2, 3). h2 (depth 2) sits flush;
 // each deeper level steps in by one spacing unit.
-export const tocLinkBase =
+const tocLinkBase =
   'flex items-center gap-1.5 truncate rounded-md py-[0.3rem] pe-2 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[current]:font-medium data-[current]:text-primary motion-reduce:transition-none';
 
-export const tocLinkVariants = cva(tocLinkBase, {
+const tocLinkVariants = cva(tocLinkBase, {
   variants: {
     variant: {
       default: 'ps-[calc(--spacing(3.5)+(var(--depth,2)-2)*--spacing(4))]',
@@ -96,15 +95,24 @@ export const tocLinkVariants = cva(tocLinkBase, {
   defaultVariants: { variant: 'default' },
 });
 
-// Sliding marker for the `indicator` variant. Reads --top/--height from the nav
-// root (getRootProps sets them from the active item's rect); getIndicatorProps
-// adds position:absolute and `hidden` when there is no active item.
-export const tocIndicatorBase =
+// Sliding marker for the `indicator` variant.
+const tocIndicatorBase =
   'pointer-events-none absolute start-0 [top:var(--top)] h-[1.85rem] w-0.5 rounded-full bg-primary transition-[top] duration-200 ease-out motion-reduce:transition-none';
 
 // Collapsed skeleton bar for the `hover` variant (shown before expansion).
-export const tocSkeletonBase =
+const tocSkeletonBase =
   'block h-0.5 w-[calc(var(--depth)*12px)] rounded-full bg-muted-foreground opacity-30 data-[current]:bg-primary data-[current]:opacity-100';
+
+/** Consolidated style dictionary for TableOfContents parts. */
+export const tocStyles = {
+  nav: tocNavBase,
+  title: tocTitleBase,
+  list: tocListVariants,
+  item: tocItemBase,
+  link: tocLinkVariants,
+  indicator: tocIndicatorBase,
+  skeleton: tocSkeletonBase,
+} as const;
 
 /** Selects the final active item in document order for the single current link. */
 export function getTocCurrentValue(

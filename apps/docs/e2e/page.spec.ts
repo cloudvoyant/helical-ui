@@ -6,7 +6,7 @@
 // iframes, so assertions target the iframe document; the default example
 // stays inline.
 import { test, expect } from '@playwright/test';
-import { previewFrameFor } from '@cloudvoyant/testing';
+import { previewFrameFor } from '@cloudvoyant/tsutils/testing';
 import { FRAMEWORKS } from './helpers';
 
 for (const framework of FRAMEWORKS) {

@@ -8,10 +8,12 @@
 - Format commits as Conventional Commits (`<= 72` chars, imperative, no trailing period, no AI self-attribution; see [.releaserc.json](.releaserc.json)).
 - Keep `@cloudvoyant/helical-ui` framework-agnostic (no `react`, `svelte`, or `@ark-ui/*` imports).
 - Never modify template scripts (`mise-tasks/utils`, `mise-tasks/upversion`, `version.txt`).
+- Check available tasks with `mise tasks` before selecting checks.
+- Do not commit unless the user asks.
 
 ## Organization
 
-- [Proposed] Keep component-specific core logic and state machines in `libs/helical-ui` rather than `libs/utils`; reserve `libs/utils` for generic, domain-independent helpers.
+- Keep component logic in `libs/helical-ui`; put generic helpers in `libs/tsutils` (e.g., `regexpx` for RegExp extensions) and shared test helpers in `libs/tsutils/testing`, exposing narrow APIs per package.
 - Split multi-concern component modules in `libs/helical-ui/src/` into a `<component>/` directory with separate `types.ts`, `core.ts`, `styles.ts`, and `index.ts` files rather than a single monolithic file.
 - [Proposed] Compose or reuse shared prop interfaces from `libs/helical-ui` across components instead of duplicating equivalent prop definitions per component.
 - [Proposed] Put shared controller synchronization, persistence, and DOM discovery in `libs/helical-ui` and framework hooks rather than app-level shell components.
@@ -143,11 +145,10 @@ export const Widget = forwardRef<HTMLDivElement, WidgetProps>(
 - [Proposed] Label default prop states with `(default)` in BDD `Given` and `When` titles when testing configurable options.
 - Keep component E2E specs focused on component behavior rather than docs shell integration; exclude any agent-debugging docs-shell specs from CI E2E runs.
 - [Proposed] Avoid static config/manifest unit tests (such as asserting `package.json` `exports` or `peerDependencies` keys or regex-scanning `dist/` files); keep tests focused on runtime behavior.
+- Organize test files into setup, tests, cleanup, and helpers using Arrange, Act, Assert.
 
 Validate before committing (see [docs/development-guide.md](docs/development-guide.md)):
 
 ```sh
 mise run build && mise run test && mise run lint && mise run format:check && mise run e2e
 ```
-
-Keep reusable framework-neutral utilities in `libs/utils` and shared Playwright helpers in `libs/testing`. Expose narrow APIs through each package's `src/index.ts`. Keep `.test.ts` unit tests and `.spec.ts` integration or end-to-end tests behavior-oriented; assert visible state, navigation, accessibility, and interaction rather than implementation details. Organize test files with setup, tests, cleanup, and helpers sections where applicable, using Arrange, Act, Assert steps. Run `mise tasks` before selecting checks. Do not commit unless requested.

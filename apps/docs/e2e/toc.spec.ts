@@ -4,7 +4,7 @@
 // layout with TableOfContents in its right PageGutter. Assertions target the isolated preview
 // document and guard both the composition and the one-machine contract.
 import { test, expect, type FrameLocator, type Page } from '@playwright/test';
-import { previewFrameFor } from '@cloudvoyant/testing';
+import { previewFrameFor } from '@cloudvoyant/tsutils/testing';
 import { FRAMEWORKS, type Framework } from './helpers';
 
 // The docs card is narrower than the `md` breakpoint at Playwright's default

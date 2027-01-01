@@ -3,7 +3,7 @@
      context/link getter, mirroring the upstream Ark TreeView example. -->
 <script lang="ts">
   import { TreeView } from '@ark-ui/svelte/tree-view';
-  import { cn, getTocCurrentValue, tocLinkVariants, type TocNode } from '@cloudvoyant/helical-ui';
+  import { cn, getTocCurrentValue, tocStyles, type TocNode } from '@cloudvoyant/helical-ui';
   import ChevronRight from 'lucide-svelte/icons/chevron-right';
   import { useTocContext } from '@ark-ui/svelte/toc';
   import TocTreeNode from './TocTreeNode.svelte';
@@ -36,7 +36,7 @@
             {...linkProps}
             aria-current={current ? 'location' : 'false'}
             data-current={current || undefined}
-            class={cn(tocLinkVariants({ variant: 'tree' }), 'flex-1')}>{node.label}</a
+            class={cn(tocStyles.link({ variant: 'tree' }), 'flex-1')}>{node.label}</a
           >
         </TreeView.BranchText>
       </TreeView.BranchControl>
@@ -54,7 +54,7 @@
           {...linkProps}
           aria-current={current ? 'location' : 'false'}
           data-current={current || undefined}
-          class={tocLinkVariants({ variant: 'tree' })}>{node.label}</a
+          class={tocStyles.link({ variant: 'tree' })}>{node.label}</a
         >
       </TreeView.ItemText>
     </TreeView.Item>

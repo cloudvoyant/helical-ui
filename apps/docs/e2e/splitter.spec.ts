@@ -16,7 +16,8 @@ for (const framework of FRAMEWORKS) {
       await expect(page.locator(`[data-fw="${framework}"] span:has-text("A")`).first()).toBeVisible();
       const trigger = page.locator(`[data-fw="${framework}"] [role="separator"]`).first();
       await expect(trigger).toBeVisible();
-      await expect(trigger).toHaveAttribute('aria-orientation', 'horizontal');
+      await expect(trigger).toHaveAttribute('data-orientation', 'horizontal');
+      await expect(trigger).toHaveAttribute('aria-orientation', 'vertical');
     });
 
     test('keyboard resizing updates aria-valuenow', async ({ page }) => {

@@ -14,16 +14,10 @@ import {
   getTocCurrentValue,
   measureTocIndicatorTop,
   pruneTocLeaves,
-  tocIndicatorBase,
-  tocItemBase,
-  tocLinkVariants,
-  tocListVariants,
-  tocNavBase,
-  tocSkeletonBase,
   tocRailBridge,
   tocRailLineOffset,
   tocRailTextOffset,
-  tocTitleBase,
+  tocStyles,
   type TocItem,
   type TocNode,
 } from '@cloudvoyant/helical-ui';
@@ -128,14 +122,14 @@ function TocView({
   const showTitle = variant !== 'collapsible';
 
   return (
-    <TocPrimitive.RootProvider value={value} className={cn(tocNavBase, className)}>
+    <TocPrimitive.RootProvider value={value} className={cn(tocStyles.nav, className)}>
       {variant === 'hover' ? (
         // Ark's hover nav *is* the root nav (pointer handlers + Swap), so render it as the
         // only <nav> — nesting a second one would add a duplicate landmark.
         <HoverNav items={items} title={title} />
       ) : (
         <TocPrimitive.Nav className={tocNavClass}>
-          <TocPrimitive.Title className={showTitle ? tocTitleBase : 'sr-only'}>{title}</TocPrimitive.Title>
+          <TocPrimitive.Title className={showTitle ? tocStyles.title : 'sr-only'}>{title}</TocPrimitive.Title>
           <TocBody items={items} variant={variant} />
         </TocPrimitive.Nav>
       )}
@@ -180,20 +174,20 @@ function ItemList({ items, variant }: { items: TocItem[]; variant: 'default' | '
   }, [variant, currentValue, items]);
 
   return (
-    <TocPrimitive.List ref={listRef} className={tocListVariants({ variant })}>
+    <TocPrimitive.List ref={listRef} className={tocStyles.list({ variant })}>
       {variant === 'indicator' && (
         <TocPrimitive.Indicator
-          className={tocIndicatorBase}
+          className={tocStyles.indicator}
           hidden={indicatorTop === null}
           style={indicatorTop !== null ? { top: `${indicatorTop}px` } : undefined}
         />
       )}
       {items.map((item) => (
-        <TocPrimitive.Item key={item.value} item={item} className={tocItemBase}>
+        <TocPrimitive.Item key={item.value} item={item} className={tocStyles.item}>
           <TocPrimitive.Link
             href={`#${item.value}`}
             {...currentLinkProps(toc, item.value)}
-            className={tocLinkVariants({ variant })}
+            className={tocStyles.link({ variant })}
           >
             {item.label}
           </TocPrimitive.Link>
@@ -225,24 +219,24 @@ function HoverNav({ items, title }: { items: TocItem[]; title?: ReactNode }) {
       <SwapRoot swap={hovered} className="grid w-full [&>*]:[grid-area:1/1]">
         <SwapIndicator
           type="off"
-          className={cn(tocListVariants({ variant: 'hover' }), 'w-full items-end gap-2 px-1 py-0.5')}
+          className={cn(tocStyles.list({ variant: 'hover' }), 'w-full items-end gap-2 px-1 py-0.5')}
         >
           {items.map((item) => (
             <TocPrimitive.Item
               key={item.value}
               item={item}
               data-current={currentValue === item.value || undefined}
-              className={tocSkeletonBase}
+              className={tocStyles.skeleton}
             />
           ))}
         </SwapIndicator>
-        <SwapIndicator type="on" className={cn(tocListVariants({ variant: 'hover' }), 'w-full')}>
+        <SwapIndicator type="on" className={cn(tocStyles.list({ variant: 'hover' }), 'w-full')}>
           {items.map((item) => (
-            <TocPrimitive.Item key={item.value} item={item} className={tocItemBase}>
+            <TocPrimitive.Item key={item.value} item={item} className={tocStyles.item}>
               <TocPrimitive.Link
                 href={`#${item.value}`}
                 {...currentLinkProps(toc, item.value)}
-                className={tocLinkVariants({ variant: 'hover' })}
+                className={tocStyles.link({ variant: 'hover' })}
               >
                 {item.label}
               </TocPrimitive.Link>
@@ -294,13 +288,13 @@ function RailList({ items }: { items: TocItem[] }) {
   const toc = useTocContext();
 
   return (
-    <TocPrimitive.List className={tocListVariants({ variant: 'rail' })}>
+    <TocPrimitive.List className={tocStyles.list({ variant: 'rail' })}>
       {items.map((item, index) => (
-        <TocPrimitive.Item key={item.value} item={item} className={tocItemBase}>
+        <TocPrimitive.Item key={item.value} item={item} className={tocStyles.item}>
           <TocPrimitive.Link
             href={`#${item.value}`}
             {...currentLinkProps(toc, item.value)}
-            className={tocLinkVariants({ variant: 'rail' })}
+            className={tocStyles.link({ variant: 'rail' })}
             style={{ paddingInlineStart: tocRailTextOffset(item.depth) }}
           >
             <Rail depth={item.depth} prevDepth={items[index - 1]?.depth} nextDepth={items[index + 1]?.depth} />
@@ -372,7 +366,7 @@ function TocTreeBranch({ node, indexPath }: TreeView.NodeProviderProps<TocNode>)
               <ChevronRight className="size-3.5" aria-hidden="true" />
             </TreeView.BranchIndicator>
             <TreeView.BranchText className="min-w-0 flex-1">
-              <a {...linkProps} {...currentProps} className={cn(tocLinkVariants({ variant: 'tree' }), 'flex-1')}>
+              <a {...linkProps} {...currentProps} className={cn(tocStyles.link({ variant: 'tree' }), 'flex-1')}>
                 {node.label}
               </a>
             </TreeView.BranchText>
@@ -387,7 +381,7 @@ function TocTreeBranch({ node, indexPath }: TreeView.NodeProviderProps<TocNode>)
       ) : (
         <TreeView.Item className="min-w-0">
           <TreeView.ItemText className="min-w-0">
-            <a {...linkProps} {...currentProps} className={tocLinkVariants({ variant: 'tree' })}>
+            <a {...linkProps} {...currentProps} className={tocStyles.link({ variant: 'tree' })}>
               {node.label}
             </a>
           </TreeView.ItemText>
@@ -427,13 +421,13 @@ function CollapsibleNav({ items }: { items: TocItem[] }) {
         </CollapsibleIndicator>
       </CollapsibleTrigger>
       <CollapsibleContent className="overflow-hidden pt-1 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0">
-        <TocPrimitive.List className={tocListVariants({ variant: 'collapsible' })}>
+        <TocPrimitive.List className={tocStyles.list({ variant: 'collapsible' })}>
           {items.map((item, index) => (
-            <TocPrimitive.Item key={item.value} item={item} className={tocItemBase}>
+            <TocPrimitive.Item key={item.value} item={item} className={tocStyles.item}>
               <TocPrimitive.Link
                 href={`#${item.value}`}
                 {...currentLinkProps(toc, item.value)}
-                className={cn(tocLinkVariants({ variant: 'collapsible' }), 'gap-2')}
+                className={cn(tocStyles.link({ variant: 'collapsible' }), 'gap-2')}
               >
                 <span className="text-xs tabular-nums opacity-60">{String(index + 1).padStart(2, '0')}</span>
                 {item.label}

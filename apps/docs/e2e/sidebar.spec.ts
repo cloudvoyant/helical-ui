@@ -5,7 +5,7 @@
 // never generated class strings. The demos render in PreviewFrame iframes, so
 // assertions target the active framework's island inside each frame.
 import { test, expect, type Locator, type Page, type FrameLocator } from '@playwright/test';
-import { previewFrameFor } from '@cloudvoyant/testing';
+import { previewFrameFor } from '@cloudvoyant/tsutils/testing';
 
 const FRAMEWORKS = ['react', 'svelte'] as const;
 type Framework = (typeof FRAMEWORKS)[number];

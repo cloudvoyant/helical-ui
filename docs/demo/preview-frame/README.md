@@ -1,34 +1,64 @@
 # PreviewFrame
 
+## Overview
+
+`PreviewFrame` is the docs-site iframe shell (`apps/docs/src/components/PreviewFrame.astro`) for component examples that require an isolated viewport, such as `Sidebar`, `Page`, and `TableOfContents`. It isolates viewport units and sticky positioning, lazily loads previews near the viewport, and mirrors docs-shell framework, theme, and color-mode changes via `postMessage`.
+
 ## Design
 
-`PreviewFrame` is the docs shell for examples that need an isolated viewport, such as layout components that depend on viewport units or sticky positioning.
+### Layout
 
 ```text
 +---------------------- PreviewFrame ----------------------+
-|                                                          |
+|  (o)(o)(o)    [ https://.../preview/<comp>/<ex>/ ] [D][M]|
+|----------------------------------------------------------|
 |  +-------------- preview viewport --------------------+  |
 |  |  +------- preview window -------+                  |  |
 |  |  | iframe: /preview/<component> |                  |  |
 |  |  |        /<example>/           |                  |  |
 |  |  +------------------------------+                  |  |
 |  +-----------------------------------------------------+  |
-|                                  [Desktop] [Mobile]      |
 +----------------------------------------------------------+
-             ^                         ^
-             |                         |
-       lazy navigation          width/aspect toggle
-
-Docs shell ---------------- postMessage ----------------> iframe
-             framework, theme, dark mode
 ```
 
-The component renders a card containing a horizontally scrollable viewport, a window, and an iframe. The iframe owns the example's document and receives the active framework, theme, and color mode from the docs shell. The toolbar switches between a full-width 16:9 desktop window and a 375px 9:16 mobile window.
+```mermaid
+flowchart LR
+    Shell["Docs Shell\n(framework, theme, dark)"] -- "postMessage (same-origin)" --> Iframe["Preview iframe\n/preview/<component>/<example>/"]
+    Toolbar["Desktop / Mobile toggle"] --> Window["preview-window\n(16:9 desktop or 375px 9:16 mobile)"]
+    Observer["IntersectionObserver\n(rootMargin: 600px)"] --> Src["Assign iframe src\n(loading='lazy')"]
+```
+
+### Behavior
+
+- **Default:** Starts in desktop mode (`100%` width, `16 / 9` aspect ratio) with `iframe[src]` unset until the frame enters a `600px` viewport margin.
+- **Interaction:** The toolbar toggles between desktop (`100%`, `16 / 9`) and mobile (`375px`, `9 / 16`) modes, scaling `desktopWidth` frames proportionally when the card is narrower than `desktopWidth`. The URL pill opens the standalone preview route in a new tab.
+- **Loading, empty, and error:** Keeps the iframe hidden (`opacity-0`) until its `load` event fires and shell state is posted. Falls back to immediate `src` assignment when `IntersectionObserver` is unavailable.
+- **Accessibility:** Width toggles form a `role="group"` (`aria-label="Preview width"`) with `aria-pressed` state; the iframe carries a descriptive `title`.
 
 ## Implementation
 
-- `component` and `example` build the preview URL as `/preview/<component>/<example>/`. The iframe source is assigned only when the frame intersects a 600px root margin; `loading="lazy"` remains enabled after navigation.
-- The inline script uses `define:vars` for the base URL because it is emitted as a non-module script. It posts messages to the same origin and listens for framework changes and document-class mutations.
-- Each frame has a generated `data-preview-frame` id so the inline script scopes DOM queries to one preview instance. Width state is stored in `data-preview-mode`, inline width, and aspect-ratio styles.
-- The iframe's `load` event sends the current shell state. This matters because a preview can load after the shell has already selected a framework or theme.
-- The `IntersectionObserver` fallback assigns the source immediately when the browser does not support observation.
+### Public API
+
+- **`PreviewFrame.astro` props:** `component: string`, `example: string`, `title?: string` (default `'helical-ui preview'`), `desktopWidth?: number`.
+- **Shared E2E helper:** `previewFrameFor(card, route)` from `@cloudvoyant/tsutils/testing`.
+
+### State and Data Flow
+
+```mermaid
+sequenceDiagram
+    participant Page as Docs Page
+    participant Frame as PreviewFrame Script
+    participant Iframe as Preview Route (Shell variant="preview")
+
+    Page->>Frame: Frame enters 600px IntersectionObserver margin
+    Frame->>Iframe: Set iframe src = /preview/<component>/<example>/
+    Iframe-->>Frame: load event
+    Frame->>Iframe: postMessage({ framework, theme, dark })
+    Frame->>Iframe: Remove opacity-0
+    Page->>Frame: vortex:framework event or <html> class mutation
+    Frame->>Iframe: postMessage({ framework, theme, dark })
+```
+
+- Uses `define:vars={{ uid, base }}` in its inline script because Astro emits inline scripts as non-module scripts without ES imports.
+- Scopes DOM queries to the generated `uid` (`data-preview-frame`) so multiple frames on one page stay independent.
+- Listens to both `vortex:framework` events and `document.documentElement` `class` mutations to keep every loaded preview in sync with the docs shell.
