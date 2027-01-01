@@ -99,10 +99,16 @@ jobs:
         if: steps.upversion.outputs.new_release_published == 'true' || steps.existing.outputs.new_release_published == 'true'
         run: mise run build
 
-      - name: Publish packages to npm
+      - name: Configure npm auth
         if: steps.upversion.outputs.new_release_published == 'true' || steps.existing.outputs.new_release_published == 'true'
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > ~/.npmrc
+          chmod 600 ~/.npmrc
+
+      - name: Publish packages to npm
+        if: steps.upversion.outputs.new_release_published == 'true' || steps.existing.outputs.new_release_published == 'true'
         run: |
           for attempt in 1 2 3; do
             if mise run publish; then

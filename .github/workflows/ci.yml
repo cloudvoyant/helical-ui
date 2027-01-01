@@ -62,8 +62,13 @@ jobs:
       - uses: jdx/mise-action@v4
       - name: Install dependencies
         run: mise run install
+      - name: Configure npm auth
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > ~/.npmrc
+          chmod 600 ~/.npmrc
       - name: Publish RC packages
         run: mise run publish:rc
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
