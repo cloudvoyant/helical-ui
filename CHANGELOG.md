@@ -1,3 +1,10 @@
+# [0.26.0](https://github.com/cloudvoyant/helical-ui/compare/v0.25.1...v0.26.0) (2027-01-01)
+
+
+### Features
+
+* **toc:** add TableOfContents navigation for React, Svelte, and docs ([#30](https://github.com/cloudvoyant/helical-ui/issues/30)) ([4893c6f](https://github.com/cloudvoyant/helical-ui/commit/4893c6f14a8666c2195acee9cf733022f8601c07)), closes [hi#level](https://github.com/hi/issues/level) [hi#level](https://github.com/hi/issues/level)
+
 ## [0.25.1](https://github.com/cloudvoyant/helical-ui/compare/v0.25.0...v0.25.1) (2026-11-21)
 
 
